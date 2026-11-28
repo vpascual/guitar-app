@@ -9,6 +9,8 @@ import { RhythmLine } from '../ui/RhythmLine';
 import { Neck } from '../ui/Neck';
 import { FormChart } from '../ui/FormChart';
 import { BarGrid } from '../ui/BarGrid';
+import { SongCards } from '../ideas/SongCards';
+import { CARDS_TOPIC } from '../ideas/topics';
 
 const KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F', 'Bb', 'Eb', 'Ab', 'Db', 'F#'];
 
@@ -118,6 +120,7 @@ export function Theory({ hash }: { hash: string }) {
     setKey(topic ? topic.defaultKey : 'C');
   }, [topic]);
 
+  if (path === CARDS_TOPIC) return <SongCards hash={hash} />;
   if (!topic) return <Index />;
   const tonic = KEYS.includes(key) ? parseNote(key) : defaultKey(topic);
   return (

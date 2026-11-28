@@ -17,6 +17,7 @@ import type { BarCell, ChordHelp, FormVisualBlock, Listen } from '../puzzles/typ
 import { FORM_GROUP, FORM_TOPICS } from './form-topics';
 import { SONGWRITING_TOPICS } from './songwriting-topics';
 import { degreeCa, ORDINALS } from '../i18n/ca';
+import { IDEAS_GROUP, IDEAS_TOPICS } from '../ideas/topics';
 
 export type Block =
   | { t: 'p'; text: string }
@@ -48,7 +49,7 @@ export interface Topic {
   build(key: Note, seed?: number): Block[];
 }
 
-export const GROUPS = ['Fonaments', 'Modes de l\'escala major', 'Menor harmònica, menor melòdica i els seus modes', 'Acords', 'Harmonia', 'Ritme', FORM_GROUP];
+export const GROUPS = ['Fonaments', 'Modes de l\'escala major', 'Menor harmònica, menor melòdica i els seus modes', 'Acords', 'Harmonia', 'Ritme', FORM_GROUP, IDEAS_GROUP];
 
 const p = (text: string): Block => ({ t: 'p', text });
 const h = (text: string, id?: string): Block => ({ t: 'h', text, id });
@@ -631,8 +632,9 @@ const [seccions, ...restForm] = FORM_TOPICS;
 const byId = (id: string) => [...SONGWRITING_TOPICS, ...restForm].find((t) => t.id === id)!;
 /** Songwriting first, in the order a songwriter needs it; the jazz forms after. */
 const SONG_ORDER = ['relacions-harmoniques', 'progressions-per-seccio', 'cadencies', 'melodia-i-lletra', 'esbos-de-canco', 'estructura-formes', 'estructura-frases', 'blues-12', 'aaba-rhythm-changes'];
-export const TOPICS: Topic[] = [...TOPIC_LIST, seccions, ...SONG_ORDER.map(byId)];
-export const getTopic = (id: string): Topic | undefined => TOPICS.find((t) => t.id === id);
+export const TOPICS: Topic[] = [...TOPIC_LIST, seccions, ...SONG_ORDER.map(byId), ...IDEAS_TOPICS];
+/** A topic by id; anything after "?" (a link's query, e.g. a song card) is ignored. */
+export const getTopic = (id: string): Topic | undefined => TOPICS.find((t) => t.id === id.split('?')[0]);
 
 const CHORD_TOPIC: Record<string, string> = {
   sus2: 'acords-suspesos', sus4: 'acords-suspesos', '7sus4': 'acords-suspesos',
