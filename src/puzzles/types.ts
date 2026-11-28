@@ -16,7 +16,8 @@ export type Visual =
 /** One section in a form diagram. */
 export interface FormVisualBlock {
   label: string;
-  bars: number;
+  /** Left out when no source gives the length; the block is then drawn without a count. */
+  bars?: number;
   name?: string;
   /** Show the start bar above the block. */
   start?: number;

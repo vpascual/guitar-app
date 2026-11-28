@@ -92,3 +92,18 @@
   and a song-sketch builder with "Un altre esbós".
 - Home tips for section progressions. Rhythm changes moved to harmony.
 - Checks: 152 unit tests, end-to-end run with 48 assertions.
+
+## 0.12.0 — song ideas
+
+- New theory group "Idees de cançons", built around indie and alternative rock: a structure gallery (five forms,
+  what each section does, and one complete form bar by bar from a score), and fourteen technique pages (quiet–loud,
+  same chords with new texture, riff against chords, half-time chorus, a borrowed chord in the chorus, a chromatic
+  line, pedal tone, minor verse into major chorus, a breakdown before the last chorus, key lift, false ending, long
+  outro, modal colours, avoiding the tonic). Each page says why it works, gives a progression to play and hear in any
+  key, a song that uses it and one that breaks the tendency.
+- 32 song cards (Radiohead, Placebo, Muse, Foo Fighters, Queens of the Stone Age, Nirvana, Pixies, The Smashing
+  Pumpkins, Vetusta Morla): key, form, each section's progression with numerals paired with chords and a listen
+  button, technique tags, and the source of every fact. Filterable by band and technique; `?c=<id>` opens one card.
+- Form diagrams can now show a section without a bar count.
+- All new code lives in `src/ideas/`; see DECISIONS 61–68 for how to remove it.
+- Checks: 177 unit tests, end-to-end run with 58 assertions.

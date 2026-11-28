@@ -1,0 +1,33 @@
+/* Song cards ("Idees de cançons"). Uses the app's colour tokens; nothing here is shared with other screens. */
+.ideas .card-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.ideas .card-filters .keypick { margin-bottom: 0; }
+.ideas .card-filters select { max-width: 60vw; }
+.song-card { background: var(--panel); border-radius: var(--radius); margin: 10px 0; overflow: hidden; }
+.song-card > summary { list-style: none; cursor: pointer; min-height: 48px; padding: 12px 14px; display: flex; align-items: center; }
+.song-card > summary::-webkit-details-marker { display: none; }
+.song-card > summary::after { content: '›'; margin-left: auto; padding-left: 10px; color: var(--muted); font-size: 1.3rem; transition: transform 120ms; }
+.song-card[open] > summary::after { transform: rotate(90deg); }
+.card-title { display: grid; gap: 2px; min-width: 0; }
+.card-title small { color: var(--muted); }
+.card-body { padding: 0 14px 14px; display: grid; gap: 10px; min-width: 0; }
+.card-body h3 { margin: 8px 0 0; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.card-body h4 { margin: 0 0 6px; font-size: 1rem; }
+.card-meta { margin: 0; }
+.card-section { border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
+.card-section p { margin: 4px 0 0; }
+.card-prog { display: grid; gap: 6px; justify-items: start; margin-top: 4px; min-width: 0; }
+.card-prog strong { font-variant-numeric: tabular-nums; line-height: 1.5; }
+.card-prog-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.card-form { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.card-form .formchart { width: 100%; }
+.card-notes, .card-links { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.card-links a { display: inline-block; min-height: 32px; padding: 4px 0; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border-radius: 999px; background: var(--fill); color: var(--accent); font-size: 0.9rem; }
+/* Source labels: tinted by confidence. Sourced facts are quiet; facts still to check by ear stand out. */
+.src { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--muted); white-space: nowrap; vertical-align: middle; }
+.src-hooktheory { background: var(--warn-fill); color: var(--warn); }
+.src-oida { background: var(--ko-fill); color: var(--ko); }
+.form-block.unsized .form-name { opacity: 0.9; }
+.card-prog .pair { white-space: nowrap; }
+.card-meta .src { margin-left: 4px; }
